@@ -4,6 +4,7 @@ const btnhent = document.getElementById("btnhent")
 const output = document.getElementById("output")
 const btnslet = document.getElementById("btnslet")
 const btngemsess = document.getElementById("btngemsess")
+const btngemli = document.getElementById("btngemli")
 
 btngem.addEventListener("click", () =>{
     localStorage.setItem("username", input.value);
@@ -22,4 +23,12 @@ btnslet.addEventListener("click", () => {
 btngemsess.addEventListener("click", () => {
     sessionStorage.setItem("tempname", input.value);
     output.textContent = input.value + " gemt i sessionStorage"
+})
+
+btngemli.addEventListener("click", () => {
+    const newName = document.getElementById("usernameinput").value
+    const data = JSON.parse( localStorage.getItem("names")) || [];
+    data.push(newName);
+    localStorage.setItem( "names", JSON.stringify(data) );
+    output.textContent = data
 })
